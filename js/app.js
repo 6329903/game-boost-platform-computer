@@ -55,16 +55,16 @@ var App = {
         if (this.currentPage === p) return;
         if (this.currentPage !== 'home') this.pageHistory.push(this.currentPage);
         this.currentPage = p;
-        this._uv();
         this._san(p);
         this._en(p);
+        this._uv();
     },
     gb: function () {
         if (this.pageHistory.length === 0) { this.nav('home'); return; }
         this.currentPage = this.pageHistory.pop();
-        this._uv();
         this._san(this.currentPage);
         this._en(this.currentPage);
+        this._uv();
     },
     _san: function (p) {
         document.querySelectorAll('.sidebar-nav .nav-item, .sidebar-nav-item, .sidebar-tab-item').forEach(function (e) { e.classList.toggle('active', e.getAttribute('data-page') === p); });
@@ -117,7 +117,7 @@ var App = {
     _asn: function () { var s = this; document.querySelectorAll('.stat-value[data-target], .profile-stat-value[data-target], .booster-stat-val[data-target]').forEach(function (el) { var t = parseFloat(el.getAttribute('data-target')), d = parseInt(el.getAttribute('data-decimal')) || 0, du = 1500, stt = null; function step(ts) { if (!stt) stt = ts; var p = Math.min((ts - stt) / du, 1), e = s.ec(p), v = e * t; el.textContent = d > 0 ? v.toFixed(d) : Math.floor(v).toLocaleString(); if (p < 1) requestAnimationFrame(step); else el.textContent = d > 0 ? t.toFixed(d) : t.toLocaleString(); } requestAnimationFrame(step); }); },
 
     renderTaskSquare: function () { this._rst(); this._rbf(); },
-    _rbf: function () { var s = this; document.querySelectorAll('.filter-item').forEach(function (e) { e.onclick = function () { var f = this.getAttribute('data-filter'); if (f === 'all') s.rsf(); else s.sf(f); }; }); document.querySelectorAll('.filter-dropdown .filter-option').forEach(function (o) { o.onclick = function () { var v = this.getAttribute('data-value'); var p = this.closest('.filter-dropdown').id; if (p === 'gameFilter') s._sgf(v); else if (p === 'priceFilter') s._spf(v); else s._sss(v); }; }); },
+    _rbf: function () { var s = this; document.querySelectorAll('.filter-item').forEach(function (e) { e.onclick = function (ev) { ev.stopPropagation(); var f = this.getAttribute('data-filter'); if (f === 'all') s.rsf(); else s.sf(f); }; }); document.querySelectorAll('.filter-dropdown .filter-option').forEach(function (o) { o.onclick = function (ev) { ev.stopPropagation(); var v = this.getAttribute('data-value'); var p = this.closest('.filter-dropdown').id; if (p === 'gameFilter') s._sgf(v); else if (p === 'priceFilter') s._spf(v); else s._sss(v); }; }); },
     _rst: function () { var c = document.getElementById('taskList') || document.querySelector('#page-tasks .task-list'); if (!c) return; c.innerHTML = ''; var tasks = this._gf(); if (tasks.length === 0) { c.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--text-muted);"><div style="font-size:48px;margin-bottom:16px;">🔍</div><div>暂无符合条件的任务</div></div>'; return; } tasks.forEach(function (t) { var card = document.createElement('div'); card.className = 'task-card'; card.setAttribute('data-price', t.pr); card.innerHTML = '<div class="task-header"><span class="task-game">' + t.ge + ' ' + t.g + '</span><span class="task-price">¥' + t.pr + '</span></div><div class="task-title">' + t.t + '</div><div class="task-desc">' + t.sv + ' · ' + t.dl + '内完成</div><div class="task-footer"><div class="task-tags"><span class="tag tag-primary">' + t.us + '人申请</span><span class="tag tag-success">' + t.dl + '</span></div><span style="font-size:12px;color:var(--text-muted);">👁️ ' + t.vw + '</span></div>'; card.addEventListener('click', function () { App._opo(t); }); c.appendChild(card); }); },
     _gf: function () { var ts = this.sts.slice(); if (this.sgf !== 'all') { var gm = { wzry: '王者荣耀', lol: '英雄联盟', ys: '原神', hpjy: '和平精英', yjwj: '永劫无间', csgo: 'CSGO', mc: '我的世界', djs: '蛋仔派对' }; ts = ts.filter(function (t) { return t.g === gm[App.sgf]; }); } if (this.spf !== 'all') ts = ts.filter(function (t) { var p = t.pr; switch (App.spf) { case '0-50': return p <= 50; case '50-100': return p > 50 && p <= 100; case '100-200': return p > 100 && p <= 200; case '200-500': return p > 200 && p <= 500; case '500+': return p > 500; } return true; }); if (this.sss === 'price-asc') ts.sort(function (a, b) { return a.pr - b.pr; }); else if (this.sss === 'price-desc') ts.sort(function (a, b) { return b.pr - a.pr; }); else if (this.sss === 'newest') ts.sort(function (a, b) { return b.id - a.id; }); return ts; },
     sf: function (t) { if (this.af === t) { this.cfp(); return; } this.af = t; var ge = document.getElementById('gameFilter'), pe = document.getElementById('priceFilter'), se = document.getElementById('sortFilter'); if (ge) ge.classList.toggle('show', t === 'game'); if (pe) pe.classList.toggle('show', t === 'price'); if (se) se.classList.toggle('show', t === 'sort'); },
@@ -235,6 +235,7 @@ var App = {
         section.className = 'page-container';
         section.id = id;
         section.setAttribute('data-page', name);
+        section.style.display = 'none';
         main.appendChild(section);
         return section;
     }
