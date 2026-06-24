@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电竞代练 - 专业游戏代练平台</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ==================== 侧边栏 ==================== -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-title">电竞代练</div>
+    <div class="logo-subtitle">专业游戏代练撮合平台</div>
+  </div>
+
+  <div class="sidebar-user">
+    <div class="user-avatar">😎</div>
+    <div class="user-info">
+      <div class="user-nickname">剑心无痕 <span class="badge-vip">VIP3</span></div>
+      <div class="user-detail">
+        <span>⭐ 4.9</span>
+        <span>💰 1,280</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-item active" data-page="home">
+      <span class="nav-icon">📱</span> 首页
+    </a>
+    <a class="nav-item" data-page="task-square">
+      <span class="nav-icon">🎯</span> 任务广场
+    </a>
+    <a class="nav-item" data-page="publish-task">
+      <span class="nav-icon">✏️</span> 发布任务
+    </a>
+    <a class="nav-item" data-page="messages">
+      <span class="nav-icon">🔔</span> 消息
+      <span class="badge-dot" id="sidebarMsgBadge"></span>
+    </a>
+    <a class="nav-item" data-page="profile">
+      <span class="nav-icon">👤</span> 个人中心
+    </a>
+    <a class="nav-item" data-page="wallet">
+      <span class="nav-icon">💰</span> 钱包
+    </a>
+    <a class="nav-item" data-page="settings">
+      <span class="nav-icon">⚙️</span> 设置
+    </a>
+    <a class="nav-item" data-page="leaderboard">
+      <span class="nav-icon">🏆</span> 排行榜
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="logout-btn-nav" id="logoutSidebar" onclick="App.olg()">🚪 退出登录</button>
+  </div>
+</aside>
+
+<!-- ==================== 主内容区 ==================== -->
+<main class="main-area">
+
+  <!-- ========== 首页 ========== -->
+  <section class="page-container active" data-page="home">
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <div class="floating-particle"></div>
+      <div class="floating-particle"></div>
+      <div class="floating-particle"></div>
+      <div class="floating-particle"></div>
+      <div class="glow-orb"></div>
+      <div class="glow-orb"></div>
+      <div class="banner-content">
+        <h1>专业游戏代练</h1>
+        <p class="banner-subtitle">高端撮合 · 安全可靠 · 极速响应</p>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="搜索游戏、任务类型..." id="searchInput">
+          <button class="search-btn">搜索</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 统计卡片 -->
+    <div class="stats-grid" id="statsBar">
+      <div class="stat-card highlight">
+        <div class="stat-label">累计订单</div>
+        <div class="stat-value" data-target="12580">0</div>
+        <div class="stat-change">↑ 12.5%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">在线接单</div>
+        <div class="stat-value" data-target="328">0</div>
+        <div class="stat-change">↑ 8.3%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">交易额(万)</div>
+        <div class="stat-value" data-target="856">0</div>
+        <div class="stat-change">↑ 15.2%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">满意度</div>
+        <div class="stat-value" data-target="98.6" data-decimal="1">0</div>
+        <div class="stat-change">↑ 0.3%</div>
+      </div>
+    </div>
+
+    <!-- 公告栏 -->
+    <div class="notice-bar">
+      <span class="notice-icon">📢</span>
+      <div class="notice-scroll">
+        <span id="noticeScrollText">
+          🎉 平台交易额突破800万！ | ⚠️ 安全提醒：请认准官方接单者 | 🔥 国庆狂欢活动即将上线
+        </span>
+      </div>
+    </div>
+
+    <!-- 快捷入口 -->
+    <div class="action-grid">
+      <div class="action-item entry-item" data-action="publish">
+        <div class="action-icon" style="background:rgba(0,212,255,0.15);">✏️</div>
+        <div class="action-info">
+          <h4>发布任务</h4>
+          <p>快速发布代练需求，匹配最优接单者</p>
+        </div>
+      </div>
+      <div class="action-item entry-item" data-action="find-task">
+        <div class="action-icon" style="background:rgba(124,58,237,0.15);">🎯</div>
+        <div class="action-info">
+          <h4>找任务</h4>
+          <p>浏览任务广场，选择适合自己的任务</p>
+        </div>
+      </div>
+    </div>
+    <div class="action-grid small">
+      <div class="action-item entry-item" data-action="my-order">
+        <div class="action-icon" style="background:rgba(251,191,36,0.15);">📋</div>
+        <div class="action-info"><h4>我的订单</h4></div>
+      </div>
+      <div class="action-item entry-item" data-action="wallet">
+        <div class="action-icon" style="background:rgba(34,197,94,0.15);">💰</div>
+        <div class="action-info"><h4>钱包</h4></div>
+      </div>
+      <div class="action-item entry-item" data-action="leaderboard">
+        <div class="action-icon" style="background:rgba(0,212,255,0.15);">🏆</div>
+        <div class="action-info"><h4>排行榜</h4></div>
+      </div>
+      <div class="action-item entry-item" data-action="help">
+        <div class="action-icon" style="background:rgba(124,58,237,0.15);">💬</div>
+        <div class="action-info"><h4>帮助</h4></div>
+      </div>
+    </div>
+
+    <!-- 游戏分类 -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:16px;">🎮 热门游戏</h3>
+    <div class="game-scroll" id="gameGrid">
+      <div class="game-item active" data-game="wzry"><span class="game-item-icon">👑</span>王者荣耀</div>
+      <div class="game-item" data-game="lol"><span class="game-item-icon">⚔️</span>英雄联盟</div>
+      <div class="game-item" data-game="ys"><span class="game-item-icon">✨</span>原神</div>
+      <div class="game-item" data-game="hpjy"><span class="game-item-icon">🎯</span>和平精英</div>
+      <div class="game-item" data-game="yjwj"><span class="game-item-icon">🔥</span>永劫无间</div>
+      <div class="game-item" data-game="csgo"><span class="game-item-icon">💣</span>CSGO</div>
+      <div class="game-item" data-game="mc"><span class="game-item-icon">⛏️</span>我的世界</div>
+      <div class="game-item" data-game="djs"><span class="game-item-icon">🥚</span>蛋仔派对</div>
+    </div>
+
+    <!-- 限时活动 -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 style="font-size:18px;font-weight:600;">🔥 限时活动</h3>
+      <span style="font-size:13px;color:var(--accent-primary);cursor:pointer;">查看全部 →</span>
+    </div>
+    <div class="activity-card" style="margin-bottom:24px;">
+      <div class="activity-left">
+        <h3>国庆狂欢周</h3>
+        <p>全场代练9折，完成任务即可参与抽奖赢取游戏外设！</p>
+        <div class="activity-countdown" id="activityCountdown">
+          <div class="countdown-item"><span class="cd-num">02</span><span class="cd-label">天</span></div>
+          <div class="countdown-item"><span class="cd-num">15</span><span class="cd-label">时</span></div>
+          <div class="countdown-item"><span class="cd-num">30</span><span class="cd-label">分</span></div>
+          <div class="countdown-item"><span class="cd-num">00</span><span class="cd-label">秒</span></div>
+        </div>
+        <div class="activity-progress">
+          <div class="activity-progress-fill" style="width:68%;"></div>
+        </div>
+        <div class="activity-progress-text">已参与 68% · 剩余 3,200 名额</div>
+      </div>
+      <div class="activity-right">
+        <div class="activity-decor">🎁</div>
+      </div>
+    </div>
+
+    <!-- 推荐任务 -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 style="font-size:18px;font-weight:600;">⭐ 推荐任务</h3>
+      <span class="section-more" style="cursor:pointer;" data-page="task-square" onclick="App.nav('task-square')">查看全部 →</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:24px;" id="homeTaskList">
+      <div class="task-card">
+        <div class="task-header">
+          <span class="task-game">👑 王者荣耀</span>
+          <span class="task-price">¥188</span>
+        </div>
+        <div class="task-title">钻石到星耀，需要打野位</div>
+        <div class="task-desc">钻石V 3星 → 星耀V，要求胜率≥60%，3天内完成</div>
+        <div class="task-footer">
+          <div class="task-tags"><span class="tag tag-primary">胜率≥60%</span><span class="tag tag-success">3天</span></div>
+          <span style="font-size:12px;color:var(--text-muted);">⏱️ 2小时前 · 👁️ 128</span>
+        </div>
+      </div>
+      <div class="task-card">
+        <div class="task-header">
+          <span class="task-game">⚔️ 英雄联盟</span>
+          <span class="task-price">¥320</span>
+        </div>
+        <div class="task-title">定位赛全胜，大师段位以上</div>
+        <div class="task-desc">10场定位赛全胜，要求大师段位以上，电信一区</div>
+        <div class="task-footer">
+          <div class="task-tags"><span class="tag tag-primary">定位赛</span><span class="tag tag-success">大师+</span></div>
+          <span style="font-size:12px;color:var(--text-muted);">⏱️ 35分钟前 · 👁️ 256</span>
+        </div>
+      </div>
+      <div class="task-card">
+        <div class="task-header">
+          <span class="task-game">✨ 原神</span>
+          <span class="task-price">¥128</span>
+        </div>
+        <div class="task-title">深渊满星通关，12层全满</div>
+        <div class="task-desc">12层满星通关，不消耗脆弱树脂，官服账号</div>
+        <div class="task-footer">
+          <div class="task-tags"><span class="tag tag-primary">12层满星</span><span class="tag tag-success">不耗树脂</span></div>
+          <span style="font-size:12px;color:var(--text-muted);">⏱️ 1小时前 · 👁️ 89</span>
+        </div>
+      </div>
+      <div class="task-card">
+        <div class="task-header">
+          <span class="task-game">💣 CSGO</span>
+          <span class="task-price">¥256</span>
+        </div>
+        <div class="task-title">黄金到大师守护者</div>
+        <div class="task-desc">黄金 → 大师守护者，KD≥1.2，7天内完成</div>
+        <div class="task-footer">
+          <div class="task-tags"><span class="tag tag-primary">KD≥1.2</span><span class="tag tag-success">7天</span></div>
+          <span style="font-size:12px;color:var(--text-muted);">⏱️ 3小时前 · 👁️ 156</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 热门接单者 -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 style="font-size:18px;font-weight:600;">🏆 热门接单者</h3>
+      <span style="font-size:13px;color:var(--accent-primary);cursor:pointer;">查看全部 →</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;" id="boosterList">
+      <div class="booster-card">
+        <div class="booster-rank rank-gold">🥇</div>
+        <div class="booster-avatar">🦊</div>
+        <div class="booster-info">
+          <div class="booster-name">影刃·Zero <span class="badge-vip">VIP5</span></div>
+          <div class="booster-stats"><span>⭐4.9</span><span>📋328单</span><span>👍98%</span></div>
+        </div>
+      </div>
+      <div class="booster-card">
+        <div class="booster-rank rank-silver">🥈</div>
+        <div class="booster-avatar">🐲</div>
+        <div class="booster-info">
+          <div class="booster-name">龙魂·Storm <span class="badge-vip">VIP4</span></div>
+          <div class="booster-stats"><span>⭐4.8</span><span>📋256单</span><span>👍97%</span></div>
+        </div>
+      </div>
+      <div class="booster-card">
+        <div class="booster-rank rank-bronze">🥉</div>
+        <div class="booster-avatar">🐺</div>
+        <div class="booster-info">
+          <div class="booster-name">暗月·Shadow <span class="badge-vip">VIP4</span></div>
+          <div class="booster-stats"><span>⭐4.7</span><span>📋189单</span><span>👍96%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 新手指南 -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:16px;">📖 新手指南</h3>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;">
+      <div class="guide-card">
+        <div class="guide-step">1</div>
+        <h4>注册账号</h4>
+        <p>快速注册，实名认证</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-step">2</div>
+        <h4>发布任务</h4>
+        <p>选择游戏，填写需求</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-step">3</div>
+        <h4>匹配接单</h4>
+        <p>智能匹配最优接单者</p>
+      </div>
+      <div class="guide-card">
+        <div class="guide-step">4</div>
+        <h4>验收完成</h4>
+        <p>验收通过后确认结算</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 任务广场 ========== -->
+  <section class="page-container" data-page="task-square">
+    <div class="page-header">
+      <h2 class="page-title">🎯 任务广场</h2>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-item active" data-filter="all">全部</div>
+      <div class="filter-item" data-filter="game">游戏 <span class="filter-arrow">▼</span></div>
+      <div class="filter-item" data-filter="price">价格 <span class="filter-arrow">▼</span></div>
+      <div class="filter-item" data-filter="sort">排序 <span class="filter-arrow">▼</span></div>
+    </div>
+    <div class="filter-dropdown" id="gameFilter">
+      <div class="filter-options">
+        <div class="filter-option selected" data-value="all">全部游戏</div>
+        <div class="filter-option" data-value="wzry">👑 王者荣耀</div>
+        <div class="filter-option" data-value="lol">⚔️ 英雄联盟</div>
+        <div class="filter-option" data-value="ys">✨ 原神</div>
+        <div class="filter-option" data-value="hpjy">🎯 和平精英</div>
+        <div class="filter-option" data-value="yjwj">🔥 永劫无间</div>
+        <div class="filter-option" data-value="csgo">💣 CSGO</div>
+      </div>
+    </div>
+    <div class="filter-dropdown" id="priceFilter">
+      <div class="filter-options">
+        <div class="filter-option selected" data-value="all">全部价格</div>
+        <div class="filter-option" data-value="0-50">¥0 - ¥50</div>
+        <div class="filter-option" data-value="50-100">¥50 - ¥100</div>
+        <div class="filter-option" data-value="100-200">¥100 - ¥200</div>
+        <div class="filter-option" data-value="200-500">¥200 - ¥500</div>
+        <div class="filter-option" data-value="500+">¥500以上</div>
+      </div>
+    </div>
+    <div class="filter-dropdown" id="sortFilter">
+      <div class="filter-options">
+        <div class="filter-option selected" data-value="default">默认排序</div>
+        <div class="filter-option" data-value="price-asc">价格从低到高</div>
+        <div class="filter-option" data-value="price-desc">价格从高到低</div>
+        <div class="filter-option" data-value="newest">最新发布</div>
+      </div>
+    </div>
+    <div id="taskList" class="task-list"></div>
+    <div style="text-align:center;margin:24px 0;">
+      <button class="btn btn-secondary btn-lg" id="loadMoreTasks">加载更多</button>
+    </div>
+  </section>
+
+  <!-- ========== 发布任务 ========== -->
+  <section class="page-container" data-page="publish-task">
+    <div class="page-header">
+      <button class="back-btn" data-page="home">←</button>
+      <h2 class="page-title">✏️ 发布任务</h2>
+    </div>
+    <div id="publishContainer"><div class="skeleton-card" style="height:320px;"></div></div>
+  </section>
+
+  <!-- ========== 消息中心 ========== -->
+  <section class="page-container" data-page="messages">
+    <div class="page-header">
+      <h2 class="page-title">🔔 消息中心</h2>
+      <div style="margin-left:auto;display:flex;gap:8px;">
+        <button class="btn btn-secondary btn-sm" id="btnMarkAllRead">✅ 全部已读</button>
+        <button class="btn btn-secondary btn-sm" id="btnMsgSettings">⚙</button>
+      </div>
+    </div>
+
+    <!-- 消息搜索 -->
+    <div class="msg-search-bar">
+      <span class="msg-search-icon">🔍</span>
+      <input type="text" placeholder="搜索消息..." id="msgSearchInput">
+    </div>
+
+    <div class="msg-tabs">
+      <div class="msg-tab active" data-msg-tab="0">系统通知 <span class="badge" id="sysBadge" style="margin-left:4px;">3</span></div>
+      <div class="msg-tab" data-msg-tab="1">订单消息 <span class="badge" id="orderBadge" style="margin-left:4px;">5</span></div>
+      <div class="msg-tab" data-msg-tab="2">互动消息 <span class="badge" id="interactBadge" style="margin-left:4px;">12</span></div>
+      <div class="msg-tab" data-msg-tab="3">客服消息 <span class="badge" id="serviceBadge" style="margin-left:4px;">1</span></div>
+    </div>
+
+    <div id="msg-system" class="msg-panel"></div>
+    <div id="msg-order" class="msg-panel"></div>
+    <div id="msg-interact" class="msg-panel"></div>
+    <div id="msg-service" class="msg-panel"></div>
+
+    <!-- 聊天面板 -->
+    <div class="chat-view" id="chatPanel" style="display:none;">
+      <div class="chat-header">
+        <span class="chat-back" id="closeChatBtn">←</span>
+        <div class="chat-partner">
+          <div class="chat-partner-avatar" style="background:rgba(236,72,153,0.15);">💗</div>
+          <div>
+            <div class="chat-partner-name">客服小电</div>
+            <div class="chat-partner-status"><span class="pulse-dot"></span> 在线 · 回复率 99%</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="chat-input-btn" title="语音通话">📞</button>
+          <button class="chat-input-btn" title="更多">⋯</button>
+        </div>
+      </div>
+      <div class="chat-messages chat-message-list" id="chatMessageList">
+        <div style="text-align:center;color:var(--text-muted);font-size:12px;margin:12px 0;">今天 10:30</div>
+        <div class="msg-bubble bubble-other">
+          您好！我是您的专属客服小电~ 🎉
+          <div class="msg-time">10:30</div>
+        </div>
+        <div class="msg-bubble bubble-self">
+          你好，我想咨询一下订单退款的流程
+          <div class="msg-time">10:31</div>
+        </div>
+        <div class="msg-bubble bubble-other">
+          好的！退款流程很简单：<br><br>1️⃣ 进入「我的订单」<br>2️⃣ 选择需要退款的订单<br>3️⃣ 点击「申请退款」<br>4️⃣ 填写退款原因<br><br>一般24小时内到账哦~
+          <div class="msg-time">10:32</div>
+        </div>
+        <div class="msg-bubble bubble-self">
+          明白了，谢谢！那我还有一个问题，接单者的信用分怎么查看？
+          <div class="msg-time">10:33</div>
+        </div>
+        <div class="msg-bubble bubble-other">
+          在接单者主页就可以看到哦！包括评分、好评率、完成订单数等详细信息 📊
+          <div class="msg-time">10:33</div>
+        </div>
+      </div>
+      <div class="chat-quick-replies">
+        <span class="quick-reply">常见问题</span>
+        <span class="quick-reply">退款流程</span>
+        <span class="quick-reply">接单者信用</span>
+        <span class="quick-reply">联系人工</span>
+      </div>
+      <div class="chat-input-bar">
+        <div class="chat-input-actions">
+          <button class="chat-input-btn">😊</button>
+          <button class="chat-input-btn">📎</button>
+          <button class="chat-input-btn">🖼️</button>
+        </div>
+        <input type="text" placeholder="输入消息..." id="chatInput">
+        <button class="send-btn" id="sendBtn">➤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 个人中心 ========== -->
+  <section class="page-container" data-page="profile">
+    <div class="page-header">
+      <h2 class="page-title">👤 个人中心</h2>
+    </div>
+
+    <!-- 用户信息卡片 -->
+    <div class="profile-header" id="profileCard">
+      <div class="profile-info">
+        <div class="avatar-wrapper">
+          <div class="avatar-ring"></div>
+          <div class="avatar-img">😎</div>
+          <span class="badge-vip" style="position:absolute;bottom:-4px;right:-8px;">VIP3</span>
+        </div>
+        <div class="profile-text">
+          <div class="profile-name">剑心无痕</div>
+          <div class="profile-id">ID: GB20240001 · 注册于 2023年6月</div>
+          <div class="profile-bio">资深游戏玩家，热爱电竞，专注代练服务</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 数据统计 -->
+    <div class="stats-row" id="profileStats">
+      <div class="stats-item">
+        <div class="stats-number" style="color:var(--accent-primary);">12</div>
+        <div class="stats-label">发布任务</div>
+      </div>
+      <div class="stats-item">
+        <div class="stats-number" style="color:var(--accent-secondary);">48</div>
+        <div class="stats-label">完成订单</div>
+      </div>
+      <div class="stats-item">
+        <div class="stats-number" style="color:var(--accent-gold);">25</div>
+        <div class="stats-label">收藏数</div>
+      </div>
+      <div class="stats-item">
+        <div class="stats-number" style="color:var(--success);">36</div>
+        <div class="stats-label">关注数</div>
+      </div>
+    </div>
+
+    <!-- 等级成长 -->
+    <div class="growth-card" id="profileProgress">
+      <div class="growth-top-line"></div>
+      <div class="growth-body">
+        <div class="growth-header">
+          <span class="growth-title">成长等级</span>
+          <span class="growth-level">Lv.12</span>
+        </div>
+        <div class="growth-progress-text">
+          <span>经验值 2,680</span>
+          <span>4,000</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width:67%;"></div>
+        </div>
+        <div class="growth-benefits">
+          <div class="growth-benefit"><span class="benefit-icon">🖼️</span>专属头像框</div>
+          <div class="growth-benefit"><span class="benefit-icon">🎫</span>500积分</div>
+          <div class="growth-benefit"><span class="benefit-icon">🎟️</span>免单券</div>
+          <div class="growth-benefit"><span class="benefit-icon">📌</span>优先展示</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 功能菜单 -->
+    <div class="func-grid" id="profileMenu">
+      <div class="func-item menu-item" data-key="orders">
+        <div class="func-icon" style="background:rgba(0,212,255,0.1);">📋</div>
+        <div class="func-info"><h4>我的订单</h4><p>查看全部订单</p></div>
+        <span class="func-arrow">→</span>
+      </div>
+      <div class="func-item menu-item" data-key="booster">
+        <div class="func-icon" style="background:rgba(124,58,237,0.1);">🦸</div>
+        <div class="func-info"><h4>接单管理</h4><p>管理代练接单</p></div>
+        <span class="func-arrow">→</span>
+      </div>
+      <div class="func-item menu-item" data-key="favorites">
+        <div class="func-icon" style="background:rgba(251,191,36,0.1);">⭐</div>
+        <div class="func-info"><h4>我的收藏</h4><p>收藏的任务和接单者</p></div>
+        <span class="func-arrow">→</span>
+      </div>
+      <div class="func-item menu-item" data-key="wallet">
+        <div class="func-icon" style="background:rgba(34,197,94,0.1);">💰</div>
+        <div class="func-info"><h4>我的钱包</h4><p>余额与交易记录</p></div>
+        <span class="func-arrow">→</span>
+      </div>
+      <div class="func-item menu-item" data-key="coupons">
+        <div class="func-icon" style="background:rgba(0,212,255,0.1);">🏷️</div>
+        <div class="func-info"><h4>优惠券</h4><p>查看可用优惠</p></div>
+        <span class="func-arrow">→</span>
+      </div>
+      <div class="func-item menu-item" data-key="security">
+        <div class="func-icon" style="background:rgba(239,68,68,0.1);">🔒</div>
+        <div class="func-info"><h4>安全中心</h4><p>账号安全保护</p></div>
+        <span class="func-arrow">→</span>
+      </div>
+      <div class="func-item menu-item" data-key="feedback">
+        <div class="func-icon" style="background:rgba(124,58,237,0.1);">📝</div>
+        <div class="func-info"><h4>意见反馈</h4><p>帮助我们改进</p></div>
+        <span class="func-arrow">→</span>
+      </div>
+      <div class="func-item menu-item" data-key="about">
+        <div class="func-icon" style="background:rgba(251,191,36,0.1);">ℹ️</div>
+        <div class="func-info"><h4>关于平台</h4><p>版本与介绍</p></div>
+        <span class="func-arrow">→</span>
+      </div>
+      <div class="func-item menu-item" data-key="level">
+        <div class="func-icon" style="background:rgba(0,212,255,0.1);">📈</div>
+        <div class="func-info"><h4>等级规则</h4><p>成长体系说明</p></div>
+        <span class="func-arrow">→</span>
+      </div>
+      <div class="func-item menu-item" data-key="help">
+        <div class="func-icon" style="background:rgba(34,197,94,0.1);">📖</div>
+        <div class="func-info"><h4>帮助中心</h4><p>常见问题解答</p></div>
+        <span class="func-arrow">→</span>
+      </div>
+    </div>
+
+    <button class="logout-btn" id="logoutBtn">🚪 退出登录</button>
+  </section>
+
+  <!-- ========== 钱包 ========== -->
+  <section class="page-container" data-page="wallet">
+    <div class="page-header">
+      <h2 class="page-title">💰 钱包</h2>
+    </div>
+    <div id="walletContainer"><div class="skeleton-card" style="height:400px;"></div></div>
+  </section>
+
+  <!-- ========== 接单者主页 ========== -->
+  <section class="page-container" data-page="booster-profile">
+    <div class="page-header">
+      <button class="back-btn" data-page="task-square">←</button>
+      <h2 class="page-title">🦸 接单者主页</h2>
+    </div>
+    <div id="boosterProfileContainer"><div class="skeleton-card" style="height:300px;"></div></div>
+  </section>
+
+  <!-- ========== 任务详情 ========== -->
+  <section class="page-container" data-page="task-detail">
+    <div class="page-header">
+      <button class="back-btn" data-page="home">←</button>
+      <h2 class="page-title">🎯 任务详情</h2>
+    </div>
+    <div id="taskDetailContainer"><div class="skeleton-card" style="height:300px;"></div></div>
+  </section>
+
+  <!-- ========== 订单详情 ========== -->
+  <section class="page-container" data-page="order-detail">
+    <div class="page-header">
+      <button class="back-btn" data-page="profile">←</button>
+      <h2 class="page-title">📋 订单详情</h2>
+    </div>
+    <div id="orderDetailContainer"><div class="skeleton-card" style="height:300px;"></div></div>
+  </section>
+
+  <!-- ========== 设置 ========== -->
+  <section class="page-container" data-page="settings">
+    <div class="page-header">
+      <h2 class="page-title">⚙️ 设置</h2>
+    </div>
+    <div id="settingsContainer">
+      <!-- 账号安全 -->
+      <div class="settings-group">
+        <div class="settings-group-title">🔐 账号安全</div>
+        <div class="settings-item">
+          <div class="settings-icon">📱</div>
+          <div class="settings-info">
+            <div class="settings-name">手机号</div>
+            <div class="settings-desc">绑定手机号用于登录和安全验证</div>
+          </div>
+          <div class="settings-value">138****8888</div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">🛡️</div>
+          <div class="settings-info">
+            <div class="settings-name">实名认证</div>
+            <div class="settings-desc">完成实名认证享受更多权益</div>
+          </div>
+          <div class="settings-value" style="color:var(--success);">已认证</div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">🔑</div>
+          <div class="settings-info">
+            <div class="settings-name">支付密码</div>
+            <div class="settings-desc">设置支付密码保障资金安全</div>
+          </div>
+          <div class="settings-value">已设置</div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">💳</div>
+          <div class="settings-info">
+            <div class="settings-name">免密支付</div>
+            <div class="settings-desc">开启后小额支付无需密码</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggleAutoPay">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 通知设置 -->
+      <div class="settings-group">
+        <div class="settings-group-title">🔔 通知设置</div>
+        <div class="settings-item">
+          <div class="settings-icon">📬</div>
+          <div class="settings-info">
+            <div class="settings-name">消息通知</div>
+            <div class="settings-desc">接收平台消息推送</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked id="toggleNotify">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">🔊</div>
+          <div class="settings-info">
+            <div class="settings-name">声音提醒</div>
+            <div class="settings-desc">订单状态变化时声音提醒</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked id="toggleSound">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">📳</div>
+          <div class="settings-info">
+            <div class="settings-name">振动提醒</div>
+            <div class="settings-desc">接收消息时振动</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggleVibrate">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">👁️</div>
+          <div class="settings-info">
+            <div class="settings-name">隐私模式</div>
+            <div class="settings-desc">隐藏个人敏感信息</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="togglePrivacy">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 通用 -->
+      <div class="settings-group">
+        <div class="settings-group-title">📋 通用</div>
+        <div class="settings-item" id="btnClearCache">
+          <div class="settings-icon">🗑️</div>
+          <div class="settings-info">
+            <div class="settings-name">清除缓存</div>
+            <div class="settings-desc">清除本地缓存数据</div>
+          </div>
+          <div class="settings-value">12.5MB</div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">📄</div>
+          <div class="settings-info">
+            <div class="settings-name">用户协议</div>
+            <div class="settings-desc">查看平台用户协议</div>
+          </div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">🔒</div>
+          <div class="settings-info">
+            <div class="settings-name">隐私政策</div>
+            <div class="settings-desc">查看隐私保护政策</div>
+          </div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">ℹ️</div>
+          <div class="settings-info">
+            <div class="settings-name">关于平台</div>
+            <div class="settings-desc">版本信息与开源许可</div>
+          </div>
+          <div class="settings-value">v2.8.1</div>
+          <span class="settings-arrow">→</span>
+        </div>
+        <div class="settings-item">
+          <div class="settings-icon">🚫</div>
+          <div class="settings-info">
+            <div class="settings-name">黑名单</div>
+            <div class="settings-desc">管理已屏蔽的用户</div>
+          </div>
+          <div class="settings-value">3人</div>
+          <span class="settings-arrow">→</span>
+        </div>
+      </div>
+
+      <button class="logout-btn" id="logoutSettingsBtn" onclick="App.olg()">🚪 退出登录</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== 模态弹窗容器 ==================== -->
+<div class="modal-mask" id="modalOverlay">
+  <div class="modal-content">
+    <div class="modal-title" id="modalTitle">提示</div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="modalCancel">取消</button>
+      <button class="btn btn-primary" id="modalConfirm">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Toast 提示 ==================== -->
+<div class="toast" id="toast"></div>
+
+<!-- ==================== FAB 浮动按钮 ==================== -->
+<div class="fab" id="fabBtn" title="发布任务" onclick="App.nav('publish-task')">+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
